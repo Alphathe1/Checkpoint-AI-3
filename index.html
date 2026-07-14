@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #f0f7f4;
+  --bg-soft: #e8f3ee;
+  --card: #ffffff;
+  --text: #1a3a2f;
+  --muted: #5a7d6e;
+  --green: #2d8a5e;
+  --green-light: #4aad7a;
+  --green-soft: #d4ede0;
+  --blue: #3b82c4;
+  --blue-light: #60a5e8;
+  --blue-soft: #dbeafe;
+  --shadow: rgba(45, 138, 94, 0.1);
+  --shadow-hover: rgba(45, 138, 94, 0.18);
+  --radius: 20px;
+}
+
+.dark {
+  --bg: #0f1f1a;
+  --bg-soft: #152820;
+  --card: #1a2e26;
+  --text: #e8f5ef;
+  --muted: #8fb8a4;
+  --green: #4aad7a;
+  --green-light: #6bc492;
+  --green-soft: #1e3d30;
+  --blue: #60a5e8;
+  --blue-light: #93c5fd;
+  --blue-soft: #1e3a5f;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-hover: rgba(74, 173, 122, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, var(--blue-soft), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 90% 0%, var(--green-soft), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  transition: background 0.5s ease, color 0.4s ease;
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ---- Header ---- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.header h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.toggle-btn {
+  border: 1px solid var(--green-soft);
+  background: var(--card);
+  color: var(--green);
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow-hover);
+  background: var(--green-soft);
+}
+
+/* ---- Gallery ---- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--green-soft);
+  box-shadow: 0 12px 32px var(--shadow);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease;
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  will-change: opacity, transform;
+}
+
+.card.show {
+  animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card:nth-child(1).show { animation-delay: 0.15s; }
+.card:nth-child(2).show { animation-delay: 0.35s; }
+.card:nth-child(3).show { animation-delay: 0.55s; }
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 48px var(--shadow-hover);
+  border-color: var(--green-light);
+}
+
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(45, 138, 94, 0.15), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover .card-image-wrap::after {
+  opacity: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.price {
+  display: inline-block;
+  color: var(--green);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+
+.card p {
+  line-height: 1.65;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  color: white;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  box-shadow: 0 6px 20px rgba(45, 138, 94, 0.25);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(45, 138, 94, 0.35);
+  filter: brightness(1.05);
+}
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .card,
+  .card.show {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .card img,
+  .card,
+  .btn,
+  .toggle-btn {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div>
+      <h1>Product Gallery</h1>
+      <p>Cosy picks for everyday living</p>
+    </div>
+    <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+      🌙 Dark Mode
+    </button>
+  </div>
+
+  <div class="gallery">
+
+    <div class="card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Running shoes in green and white">
+      </div>
+      <div class="card-content">
+        <h2>Running Shoes</h2>
+        <div class="price">$89</div>
+        <p>Comfortable and lightweight shoes designed for everyday performance.</p>
+        <a href="#" class="btn">Buy Now →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Wireless headphones">
+      </div>
+      <div class="card-content">
+        <h2>Wireless Headphones</h2>
+        <div class="price">$129</div>
+        <p>Immersive audio experience with premium sound quality and comfort.</p>
+        <a href="#" class="btn">Buy Now →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="Smart watch">
+      </div>
+      <div class="card-content">
+        <h2>Smart Watch</h2>
+        <div class="price">$199</div>
+        <p>Track fitness, notifications, and daily activity with style.</p>
+        <a href="#" class="btn">Buy Now →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('themeToggle');
+
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  toggleBtn.textContent = document.body.classList.contains('dark')
+    ? '☀️ Light Mode'
+    : '🌙 Dark Mode';
+});
+
+// Staggered fade-in with Intersection Observer
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+);
+
+cards.forEach((card) => observer.observe(card));
+
+// Fallback: show cards on load if already in view
+requestAnimationFrame(() => {
+  cards.forEach((card) => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

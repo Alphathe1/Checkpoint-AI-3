@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing &amp; Product Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f0f7f4;
+        --bg-soft: #e8f3ee;
+        --card: #ffffff;
+        --text: #1a3a2f;
+        --muted: #5a7d6e;
+        --green: #2d8a5e;
+        --green-light: #4aad7a;
+        --green-soft: #d4ede0;
+        --blue: #3b82c4;
+        --blue-soft: #dbeafe;
+        --shadow: rgba(45, 138, 94, 0.1);
+        --shadow-hover: rgba(45, 138, 94, 0.18);
+        --radius: 20px;
+      }
+
+      .dark {
+        --bg: #0f1f1a;
+        --bg-soft: #152820;
+        --card: #1a2e26;
+        --text: #e8f5ef;
+        --muted: #8fb8a4;
+        --green: #4aad7a;
+        --green-light: #6bc492;
+        --green-soft: #1e3d30;
+        --blue: #60a5e8;
+        --blue-soft: #1e3a5f;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --shadow-hover: rgba(74, 173, 122, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 20% -10%,
+            var(--blue-soft),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 70% 45% at 90% 0%,
+            var(--green-soft),
+            transparent 50%
+          ),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 48px 24px 64px;
+        transition:
+          background 0.5s ease,
+          color 0.4s ease;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 40px;
+        opacity: 0;
+        animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      }
+
+      .header h1 {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--green), var(--blue));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .header p {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .section-title {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+        color: var(--text);
+      }
+
+      .toggle-btn {
+        border: 1px solid var(--green-soft);
+        background: var(--card);
+        color: var(--green);
+        padding: 10px 20px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 4px 16px var(--shadow);
+      }
+
+      .toggle-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px var(--shadow-hover);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+        margin-bottom: 56px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--green-soft);
+        box-shadow: 0 12px 32px var(--shadow);
+        opacity: 0;
+        transform: translateY(48px) scale(0.96);
+        transition:
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.45s ease,
+          border-color 0.35s ease;
+      }
+
+      .card.show {
+        animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 24px 48px var(--shadow-hover);
+        border-color: var(--green-light);
+      }
+
+      .card-image-wrap {
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .card-image-wrap img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .card:hover .card-image-wrap img {
+        transform: scale(1.06);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 24px;
+        text-align: left;
+      }
+
+      .card-title {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .card-price {
+        color: var(--green);
+        font-size: 1.35rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .card-description {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+
+      .card-features {
+        list-style: none;
+        margin-bottom: 20px;
+        flex: 1;
+      }
+
+      .card-features li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--green-soft);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .card-features li:last-child {
+        border-bottom: none;
+      }
+
+      .card-features li::before {
+        content: "✓ ";
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .card-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-start;
+        background: linear-gradient(135deg, var(--green), var(--blue));
+        color: white;
+        border: none;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 6px 20px rgba(45, 138, 94, 0.25);
+      }
+
+      .card-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(45, 138, 94, 0.35);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(48px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .header,
+        .card,
+        .card.show {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Pricing &amp; Products</h1>
+          <p>Cosy picks and plans for everyday living</p>
+        </div>
+        <button
+          class="toggle-btn"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+        >
+          🌙 Dark Mode
+        </button>
+      </header>
+
+      <h2 class="section-title">Running Shoe Subscriptions</h2>
+      <div class="gallery" id="pricing-gallery"></div>
+
+      <h2 class="section-title">Product Gallery</h2>
+      <div class="gallery" id="product-gallery"></div>
+    </div>
+
+    <script>
+      /**
+       * Reusable Card component
+       * @param {Object} props
+       * @param {string} props.title
+       * @param {string} props.price
+       * @param {string[]} [props.features]
+       * @param {string} [props.description]
+       * @param {string} [props.image]
+       * @param {string} [props.imageAlt]
+       * @param {string} [props.buttonText]
+       * @param {number} [props.delay] - animation stagger index
+       */
+      function Card({
+        title,
+        price,
+        features = [],
+        description = "",
+        image = "",
+        imageAlt = "",
+        buttonText = "Get Started",
+        delay = 0,
+      }) {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.style.animationDelay = `${delay * 0.2}s`;
+
+        const imageHtml = image
+          ? `<div class="card-image-wrap"><img src="${image}" alt="${imageAlt || title}" loading="lazy" /></div>`
+          : "";
+
+        const descriptionHtml = description
+          ? `<p class="card-description">${description}</p>`
+          : "";
+
+        const featuresHtml = features.length
+          ? `<ul class="card-features">${features.map((f) => `<li>${f}</li>`).join("")}</ul>`
+          : "";
+
+        el.innerHTML = `
+        ${imageHtml}
+        <div class="card-body">
+          <h3 class="card-title">${title}</h3>
+          <p class="card-price">${price}</p>
+          ${descriptionHtml}
+          ${featuresHtml}
+          <button type="button" class="card-btn">${buttonText}</button>
+        </div>
+      `;
+
+        return el;
+      }
+
+      function renderCards(containerId, items) {
+        const container = document.getElementById(containerId);
+        items.forEach((item, index) => {
+          container.appendChild(Card({ ...item, delay: index }));
+        });
+      }
+
+      const pricingPlans = [
+        {
+          title: "Stride Starter",
+          price: "$14 / month",
+          description:
+            "A lightweight entry plan for runners who want a fresh pair, a simple fit check, and steady mileage.",
+          image:
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+          imageAlt: "Running shoes on a clean studio surface",
+          features: [
+            "Monthly shoe refresh",
+            "Free standard shipping",
+            "Basic fit guidance",
+          ],
+          buttonText: "Join Now",
+        },
+        {
+          title: "Pace Club",
+          price: "$29 / month",
+          description:
+            "Built for regular runners with rotating styles, performance perks, and priority access to new drops.",
+          image:
+            "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800",
+          imageAlt: "Running shoes beside a track",
+          features: [
+            "Two exclusive colorways",
+            "Priority shipping",
+            "Member-only drop alerts",
+            "Fit and recovery tips",
+          ],
+          buttonText: "Join Now",
+        },
+        {
+          title: "Marathon Elite",
+          price: "$49 / month",
+          description:
+            "The premium subscription for serious runners, with top-tier shoes, concierge support, and early access.",
+          image:
+            "https://images.unsplash.com/photo-1521133573892-e44906baee46?w=800",
+          imageAlt: "Premium running shoes for performance training",
+          features: [
+            "Premium shoe rotation",
+            "Express delivery",
+            "VIP support",
+            "First access to launches",
+          ],
+          buttonText: "Contact Team",
+        },
+      ];
+
+      const products = [
+        {
+          title: "Running Shoes",
+          price: "$89",
+          description:
+            "Comfortable and lightweight shoes designed for everyday performance.",
+          image:
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+          imageAlt: "Running shoes",
+          buttonText: "Buy Now →",
+        },
+        {
+          title: "Wireless Headphones",
+          price: "$129",
+          description:
+            "Immersive audio experience with premium sound quality and comfort.",
+          image:
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+          imageAlt: "Wireless headphones",
+          buttonText: "Buy Now →",
+        },
+        {
+          title: "Smart Watch",
+          price: "$199",
+          description:
+            "Track fitness, notifications, and daily activity with style.",
+          image:
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+          imageAlt: "Smart watch",
+          buttonText: "Buy Now →",
+        },
+      ];
+
+      renderCards("pricing-gallery", pricingPlans);
+      renderCards("product-gallery", products);
+
+      // Theme toggle
+      document.getElementById("themeToggle").addEventListener("click", (e) => {
+        document.body.classList.toggle("dark");
+        e.target.textContent = document.body.classList.contains("dark")
+          ? "☀️ Light Mode"
+          : "🌙 Dark Mode";
+      });
+
+      // Fade-in on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      document.querySelectorAll(".card").forEach((card) => {
+        observer.observe(card);
+        if (card.getBoundingClientRect().top < window.innerHeight) {
+          card.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>
